@@ -8,6 +8,15 @@ Each frame of a sprite animation is a glyph of a custom font. By changing the te
 
 The plugin automatically generates the required resource pack and can send it to the players.
 
+## Links
+
+- [Wiki](https://github.com/blablubbabc/Sprites/wiki): Documentation, commands, permissions, etc.
+- [Source Code](https://github.com/blablubbabc/Sprites)
+- [Report Issues](https://github.com/blablubbabc/Sprites/issues)
+- [Discuss Ideas and Share Creations](https://github.com/blablubbabc/Sprites/discussions)
+- [Changelog](https://github.com/blablubbabc/Sprites/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/blablubbabc/Sprites/blob/main/CONTRIBUTING.md)
+
 ## Features
 
 - Load spritesheets and animation clips from the `spritesheets` and `animations` folders inside the plugin folder.
@@ -63,3 +72,8 @@ Spawner items store the resource name and resolve it when they are used.
 | `sprites.debug` | Toggle debug options and views. | `op` |
 | `sprites.resourcepack.bypass` | Can decline the resource pack, even if it is configured as required. | `op` |
 | `sprites.*` | Grants all Sprites permissions. | `op` |
+
+## Credits
+
+* Inspired by https://github.com/TheCymaera/minecraft-text-display-experiments, but instead uses custom fonts to efficiently render pre-defined sprites.
+* Example explosion spritesheet contained in this project: https://ansimuz.itch.io/explosion-animations-pack
