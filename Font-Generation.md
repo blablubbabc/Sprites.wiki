@@ -73,6 +73,14 @@ Note: The text centering in Minecraft is a bit inconsistent and seems to be off 
 
 Example: A text display at the origin with a single glyph of `8px` + the `1px` additional advance is translated by `1 - 9/2`, which results in a visual rendering of the 8 glyph pixels in the pixel range `-3.5 .. +4.5`, i.e. shifted `1px` to the right. TODO Maybe a bug: Report to Mojang. Automatically compensate for this in the Sprites plugin?
 
+### Glyph Rendering Performance
+
+The Minecraft client has to render each glyph as one quad. The more text is being rendered, the more quads the GPU has to render.
+
+If you want to render a larger image by placing small sprites side by side, it can make sense to instead combine these small sprites into fewer larger sprites up-front and then render those instead.
+
+The disadvantage: You either lose flexibility of how you can combine the smaller sprites, or you add both variants (small sprites and combined larger sprites) to the resource pack, increasing its size and the client's VRAM usage.
+
 ## Spritesheet Fonts
 
 Each spritesheet has its own font, so all spritesheets can use the same characters.
