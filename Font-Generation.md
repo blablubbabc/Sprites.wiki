@@ -26,7 +26,7 @@ See the [Minecraft Wiki](https://minecraft.wiki/w/Font#Providers). For us releva
   - `ascent`: Minecraft's default font is `8px` high and has an ascent of `7px`, i.e. a descender of `1px` below the baseline.  
     Additionally, text displays have a `1px` gap between their y position and the bottom of the `1px` descender.  
     In order to simplify the spawning of sprites in the world, we apply an ascent of `height - 2` to make the sprites bottom always equal to the text display's y location.
-- The `space` provider for additional positioning control, e.g. to shift a glyph forward or backward by a few pixels to make it align with other glyphs.
+- `space` provider for additional positioning control, e.g. to shift a glyph forward or backward by a few pixels to make it align with other glyphs.
 - A character uses only the first glyph provider that has a definition for it. I.e. if the same character is defined in both the `bitmap` and the `space` provider, the latter will have no effect. Consequently, if we want to use `space` for certain things inside the same font in which the sprite bitmaps are defined, we have to reserve a dedicated character range for it.
 
 ### Sprite Positioning
@@ -89,8 +89,18 @@ Texts are sent to the clients in [Java's "modified UTF-8"](https://docs.oracle.c
 
 | Sprites | Characters | Bytes |
 | --- | --- | --- |
-| 0 to 92 (93) | Printable ASCII: `\u0021` (`!`) to `\u007D` (`}`) (93) | 1 |
-| 93 to 1205 (1113) | `U+00C0` to `U+02FF` (576)<br>`U+0370` to `U+0482` (275)<br>`U+048A` to `U+058F` (262) | 2 |
+| - |  Omitted: `U+0000` to `U+001F`: Control characters. | 1 |
+| - |  Omitted: `U+0020`: Space (has special line wrapping handling) | 1 |
+| 0 to 92 (93) | `U+0021` (`!`) to `U+007D` (`}`) (93): Printable ASCII .| 1 |
+| - |  Omitted: `U+007E` (`~`): Reserved for the backspace character (see below). | 1 |
+| - |  Omitted: `U+007F`: Control character. | 1 |
+
+| - |  Omitted: U+0080 to U+009F: Control characters. | 2 |
+| - |  Omitted: U+00A0 to U+00BF: Reserved for the SpaceFont (see below). | 2 |
+
+| 93 to 1205 (1113) |  Omitted: U+0080 to U+009F (control characters).<br>`U+00C0` to `U+02FF` (576)<br>`U+0370` to `U+0482` (275)<br>`U+048A` to `U+058F` (262) | 2 |
+| 93 to 1205 (1113) |  Omitted: U+0080 to U+009F (control characters).<br>`U+00C0` to `U+02FF` (576)<br>`U+0370` to `U+0482` (275)<br>`U+048A` to `U+058F` (262) | 2 |
+| 93 to 1205 (1113) |  Omitted: U+0080 to U+009F (control characters).<br>`U+00C0` to `U+02FF` (576)<br>`U+0370` to `U+0482` (275)<br>`U+048A` to `U+058F` (262) | 2 |
 | 1206 to 7605 (6400) | The private use area: `U+E000` to `U+F8FF` (6400) | 3 |
 
 * The backspace is `~` (1 byte). The space characters use U+00A1 to U+00BA, without `§` and the soft hyphen (2 bytes).
@@ -98,9 +108,27 @@ Texts are sent to the clients in [Java's "modified UTF-8"](https://docs.oracle.c
 * So a spritesheet has at most 7606 sprites. Sprites that are used often should have low indices.
 
 
-### Backspace `~`
+### Backspace Character `~`
 
 
 
 ## Space Font
+
+Similar to the [Backspace Character](#backspace-character-), it can sometimes be useful to shift the rendered sprites horizontally in a string of text by more than a single pixel. For this purpose, the Sprites plugin includes a small range of invisible characters that advance the text by powers of two, in both directions.
+
+This uses the reserved 2-byte character range from `U+00A0` to `U+00BF` (32), with a few exclusions, giving us a total of `29` available characters, of which we currently use `24`:
+| Characters | Advances | Description |
+| --- | --- | --- |
+| `U+00A0` |  | Omitted: Non-breaking space (special line wrapping behavior). |
+| `U+00A1` to `U+00A6` (6) | `1, 2, 4, ..., 32` | |
+| `U+00A7` ('§') |  | Omitted: Minecraft formatting character. |
+| `U+00A8` to `U+00AC` (5) | `64, 128, ..., 1024` | |
+| `U+00AD` |  | Omitted: Soft hyphen (special line wrapping behavior). |
+| `U+00AE` | `2048` | |
+| `U+00AF` to `U+00BA` (12) | `-1, -2, -4, ..., -2048` | |
+| `U+00BB` to `U+00BF` (5) | | Unused. Reserved for future use. |
+
+These characters are available both:
+- As a standalone font `sprites:internal/space`
+- Embedded in each generated spritesheet font: Only uses a few characters, so this is not much overhead, and allows shifting sprites without having to switch the font, which has its own overhead.
 
