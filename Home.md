@@ -45,6 +45,7 @@ For the resource pack generation, the plugin focuses on the resources that it re
 | `/sprites help` | Shows the command help. | `sprites.help` |
 | `/sprites spawn <sprite-resource>` | Spawns the given sprite or animation at the targeted block. | `sprites.spawn` |
 | `/sprites item <sprite-resource>` | Gives you a spawner item for the given sprite or animation. | `sprites.item` |
+| `/sprites giveDeleteItem` | Gives you the delete item that deletes targeted text displays. | `sprites.debug` |
 | `/sprites reload` | Reloads the plugin. | `sprites.reload` |
 | `/sprites debug glyphs` | Toggles the glyph debug view for you. Requires the resource pack server to be enabled. | `sprites.debug` |
 | `/sprites debug culling` | Toggles the culling debug view for you. | `sprites.debug` |
