@@ -52,9 +52,9 @@ For the resource pack generation, the plugin focuses on the resources that it re
 
 The `<sprite-resource>` argument is one of:
 
-- An animation: `[<namespace>:]<animation>`, e.g. `sprites:explosion-1-d_128`.
-- A sprite: `[<namespace>:]<spritesheet>:<index>`, e.g. `sprites:explosion-1-d_64:3`.
-- A spritesheet: `[<namespace>:]<spritesheet>`, e.g. `sprites:explosion-1-d_64`. Spawns the first sprite.
+- An animation: `[<namespace>:]<animation>`, e.g. `sprites:example/explosion-1-d_128`.
+- A sprite: `[<namespace>:]<spritesheet>:<index>`, e.g. `sprites:example/explosion-1-d_64:3`.
+- A spritesheet: `[<namespace>:]<spritesheet>`, e.g. `sprites:example/explosion-1-d_64`. Spawns the first sprite.
 
 If not specified, the namespace defaults to `sprites`, which is the namespace used by the spritesheets and animations loaded from the Sprites plugin folder. Other plugins can register spritesheets and animations with their own namespace.
 
