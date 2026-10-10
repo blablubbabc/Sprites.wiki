@@ -85,30 +85,32 @@ The disadvantage: You either lose flexibility of how you can combine the smaller
 
 Each spritesheet has its own font, so all spritesheets can use the same characters.
 
-Texts are sent to the clients in [Java's "modified UTF-8"](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/io/DataInput.html#modified-utf-8) encoding, i.e. the characters in the range `U+0000` to `U+FFFF` use UTF-8's 1-byte, 2-byte and 3-byte formats. In order to minimize the network bandwidth required to send sprite text updates, we assign characters from the ranges with the shortest encoding first: 93 characters of one byte, 1113 characters of two bytes, and then the 6400 characters of the private use area with three bytes.
+Texts are sent to the clients in [Java's "modified UTF-8"](https://docs.oracle.com/en/java/javase/23/docs/api/java.base/java/io/DataInput.html#modified-utf-8) encoding, i.e. the characters in the range `U+0000` to `U+FFFF` use UTF-8's 1-byte, 2-byte and 3-byte formats. In order to minimize the network bandwidth required to send sprite text updates, we assign characters from the ranges with the shortest encoding first: `93` characters of one byte, `1113` characters of two bytes, and then the `6400` characters of the private use area with three bytes.
 
-| Sprites | Characters | Bytes |
-| --- | --- | --- |
-| - |  Omitted: `U+0000` to `U+001F`: Control characters. | 1 |
-| - |  Omitted: `U+0020`: Space (has special line wrapping handling) | 1 |
-| 0 to 92 (93) | `U+0021` (`!`) to `U+007D` (`}`) (93): Printable ASCII .| 1 |
-| - |  Omitted: `U+007E` (`~`): Reserved for the backspace character (see below). | 1 |
-| - |  Omitted: `U+007F`: Control character. | 1 |
+| Characters | Bytes | Sprites | Description |
+| --- | --- | --- | --- |
+| `U+0000` | 2 (in Java) | | Omitted: Control character. |
+| `U+0001` to `U+001F` | 1 | | Omitted: Control characters. |
+| `U+0020` | 1 | | Omitted: Space (may affect line wrapping). |
+| `U+0021` (`!`) to `U+007D` (`}`) (93) | 1 | 0 to 92 | Printable ASCII. |
+| `U+007E` (`~`) | 1 | | Omitted: Reserved for the backspace character (see below). |
+| `U+007F` | 1 | | Omitted: Control character. |
+| `U+0080` to `U+009F` | 2 | | Omitted: Control characters. |
+| `U+00A0` to `U+00BF` | 2 | | Omitted: Reserved for the SpaceFont (see below). |
+| `U+00C0` to `U+02FF` (576) | 2 | 93 to 668 | |
+| `U+0300` to `U+036F` | 2 | | Omitted: Combining diacritical marks. |
+| `U+0370` to `U+0482` (275) | 2 | 669 to 943  | |
+| `U+0483` to `U+0489` | 2 | | Omitted: Combining marks of Cyrillic. |
+| `U+048A` to `U+058F` (262) | 2 | 944 to 1205 | |
+| `U+0590` to `U+07FF` | 2 | | Omitted: Right-to-left scripts (may affect rendering). |
+| `U+0800` to `U+D7FF` | 3 | | Omitted: Other 3-byte characters. Not used currently. |
+| `U+D800` to `U+DFFF` | 3 | |  Omitted: Surrogates (not valid on their own). |
+| `U+E000` to `U+F8FF` (6400) | 3 | 1206 to 7605 | The private use area. |
+| Above `U+FFFF` | 6 (in Java) | | Omitted: Surrogates (not valid on their own). |
 
-| - |  Omitted: U+0080 to U+009F: Control characters. | 2 |
-| - |  Omitted: U+00A0 to U+00BF: Reserved for the SpaceFont (see below). | 2 |
+So in total, a spritesheet can currently have at most 7606 sprites. Sprites that are used often should have low indices.
 
-| 93 to 1205 (1113) |  Omitted: U+0080 to U+009F (control characters).<br>`U+00C0` to `U+02FF` (576)<br>`U+0370` to `U+0482` (275)<br>`U+048A` to `U+058F` (262) | 2 |
-| 93 to 1205 (1113) |  Omitted: U+0080 to U+009F (control characters).<br>`U+00C0` to `U+02FF` (576)<br>`U+0370` to `U+0482` (275)<br>`U+048A` to `U+058F` (262) | 2 |
-| 93 to 1205 (1113) |  Omitted: U+0080 to U+009F (control characters).<br>`U+00C0` to `U+02FF` (576)<br>`U+0370` to `U+0482` (275)<br>`U+048A` to `U+058F` (262) | 2 |
-| 1206 to 7605 (6400) | The private use area: `U+E000` to `U+F8FF` (6400) | 3 |
-
-* The backspace is `~` (1 byte). The space characters use U+00A1 to U+00BA, without `§` and the soft hyphen (2 bytes).
-* Skipped: control characters, the space (text displays wrap lines at spaces), `§` (legacy formatting codes), combining marks, scripts that are written from right to left (clients with such languages reorder and shape them), the surrogates and characters above U+FFFF (6 bytes in modified UTF-8).
-* So a spritesheet has at most 7606 sprites. Sprites that are used often should have low indices.
-
-
-### Backspace Character `~`
+## Backspace Character `~`
 
 
 
