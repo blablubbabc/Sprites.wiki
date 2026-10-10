@@ -89,7 +89,7 @@ Texts are sent to the clients in [Java's "modified UTF-8"](https://docs.oracle.c
 
 | Characters | Bytes | Sprites | Description |
 | --- | --- | --- | --- |
-| `U+0000` | 2 (Java) | | Omitted: Control character. |
+| `U+0000` | 2 (modified UTF-8) | | Omitted: Control character. |
 | `U+0001` to `U+001F` | 1 | | Omitted: Control characters. |
 | `U+0020` | 1 | | Omitted: Space (may affect line wrapping). |
 | `U+0021` (`!`) to `U+007D` (`}`) (93) | 1 | 0 to 92 | Printable ASCII. |
@@ -106,7 +106,7 @@ Texts are sent to the clients in [Java's "modified UTF-8"](https://docs.oracle.c
 | `U+0800` to `U+D7FF` | 3 | | Omitted: Other 3-byte characters. Not used currently. |
 | `U+D800` to `U+DFFF` | 3 | |  Omitted: Surrogates (not valid on their own). |
 | `U+E000` to `U+F8FF` (6400) | 3 | 1206 to 7605 | The private use area. |
-| Above `U+FFFF` | 6 (Java) | | Omitted: Surrogates (not valid on their own). |
+| Above `U+FFFF` | 6 (modified UTF-8) | | Omitted: Surrogates (not valid on their own). |
 
 So in total, a spritesheet can currently have at most 7606 sprites. Sprites that are used often should have low indices.
 
