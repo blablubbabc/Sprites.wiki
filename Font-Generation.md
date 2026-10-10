@@ -108,11 +108,11 @@ Texts are sent to the clients in [Java's "modified UTF-8"](https://docs.oracle.c
 | `U+E000` to `U+F8FF` (6400) | 3 | 1206 to 7605 | The private use area. |
 | Above `U+FFFF` | 6 (modified UTF-8) | | Omitted: Surrogates (not valid on their own). |
 
-So in total, a spritesheet can currently have at most 7606 sprites. Sprites that are used often should have low indices.
+So in total, a spritesheet can currently have at most `7606` sprites. Sprites that are used often should have low indices.
 
 ## Backspace Character `~`
 
-
+TODO
 
 ## Space Font
 
