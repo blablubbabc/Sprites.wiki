@@ -45,8 +45,8 @@ For the resource pack generation, the plugin focuses on the resources that it re
 | `/sprites help` | Shows the command help. | `sprites.help` |
 | `/sprites spawn <sprite-resource>` | Spawns the given sprite or animation at the targeted block. | `sprites.spawn` |
 | `/sprites item <sprite-resource>` | Gives you a spawner item for the given sprite or animation. | `sprites.item` |
-| `/sprites giveDeleteItem` | Gives you the delete item that deletes targeted text displays. | `sprites.debug` |
 | `/sprites reload` | Reloads the plugin. | `sprites.reload` |
+| `/sprites giveDeleteItem` | Gives you the delete item that deletes targeted text displays. | `sprites.debug` |
 | `/sprites debug glyphs` | Toggles the glyph debug view for you. Requires the resource pack server to be enabled. | `sprites.debug` |
 | `/sprites debug culling` | Toggles the culling debug view for you. | `sprites.debug` |
 
@@ -70,7 +70,7 @@ Spawner items store the resource name and resolve it when they are used.
 | `sprites.spawn` | Spawn sprites and animations via command. | `op` |
 | `sprites.item` | Give sprite spawner items. | `op` |
 | `sprites.reload` | Reload the plugin. | `op` |
-| `sprites.debug` | Toggle debug options and views. | `op` |
+| `sprites.debug` | Access various debugging tools. | `op` |
 | `sprites.resourcepack.bypass` | Can decline the resource pack, even if it is configured as required. | `op` |
 | `sprites.*` | Grants all Sprites permissions. | `op` |
 
