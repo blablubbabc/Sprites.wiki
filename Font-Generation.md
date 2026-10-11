@@ -72,7 +72,8 @@ For fonts this is usually intended (unless the font is supposed to be monospaced
 Note: The text centering in Minecraft is a bit inconsistent and seems to be off for text displays.
 
 Example: A text display at the origin with a single glyph of `8px` + the `1px` additional advance is translated by `1 - (8+1)/2`, which results in a visual rendering of the 8 glyph pixels in the pixel range `-3.5 .. +4.5`, i.e. shifted `0.5px` to the right. TODO Maybe a bug: Report to Mojang. Automatically compensate for this in the Sprites plugin?  
-Adding our [Backspace Character](#backspace-character-) after the sprite to negate the `1px` advance even results in a `1px` shift: Translation of `1 - 8/2` results in a visual range `-3 .. +5`. One workaround is to add an additional `1px` of spacing in addition to Minecraft's default gap: `1 - (8+2)/2` results in a visual range of `-4 .. 4`.
+Adding our [Backspace Character](#backspace-character-) after the sprite to negate the `1px` advance even results in a `1px` shift: Translation of `1 - 8/2` results in a visual range `-3 .. +5`.  
+One workaround is to add an additional `1px` of spacing in addition to Minecraft's default gap: `1 - (8+2)/2` results in a visual range of `-4 .. 4`.
 
 ### Glyph Rendering Performance
 
