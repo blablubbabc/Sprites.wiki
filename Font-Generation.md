@@ -112,7 +112,9 @@ So in total, a spritesheet can currently have at most `7606` sprites. Sprites th
 
 ## Backspace Character `~`
 
-TODO
+As mentioned in [Horizontal Positioning](#horizontal-positioning), Minecraft adds 1 pixel of spacing to the end of each glyph. To be able to place sprites right next to each other in a text, one has to move the cursor back by this one pixel before the next sprite.
+
+Since this quite a common operation when trying to render larger sequences of sprites as one text, each spritesheet font automatically assigns the 1-byte encoded `~` character an advance of `-1px`.
 
 ## Space Font
 
