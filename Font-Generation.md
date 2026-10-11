@@ -69,9 +69,10 @@ For fonts this is usually intended (unless the font is supposed to be monospaced
 2. Text displays center their text. If you play a sprite animation and the sprites have transparent pixels, Minecraft may determine different widths for the different animation frames and the animation will appear to horizontally wiggle around.  
    To fix this, either always add some slightly non-transparent pixel in the right column of all your sprites, or let the Sprites plugin automatically do this for you during the resource pack generation: Controlled by the `monospaced` property inside the spritesheet configuration (default: `true`).
 
-Note: The text centering in Minecraft is a bit inconsistent and seems to be off by `1px` for text displays.
+Note: The text centering in Minecraft is a bit inconsistent and seems to be off for text displays.
 
-Example: A text display at the origin with a single glyph of `8px` + the `1px` additional advance is translated by `1 - 9/2`, which results in a visual rendering of the 8 glyph pixels in the pixel range `-3.5 .. +4.5`, i.e. shifted `1px` to the right. TODO Maybe a bug: Report to Mojang. Automatically compensate for this in the Sprites plugin?
+Example: A text display at the origin with a single glyph of `8px` + the `1px` additional advance is translated by `1 - (8+1)/2`, which results in a visual rendering of the 8 glyph pixels in the pixel range `-3.5 .. +4.5`, i.e. shifted `0.5px` to the right. TODO Maybe a bug: Report to Mojang. Automatically compensate for this in the Sprites plugin?  
+Adding our [Backspace Character](#backspace-character-) after the sprite to negate the `1px` advance even results in a `1px` shift: Translation of `1 - 8/2` results in a visual range `-3 .. +5`. One workaround is to add an additional `1px` of spacing in addition to Minecraft's default gap: `1 - (8+2)/2` results in a visual range of `-4 .. 4`.
 
 ### Glyph Rendering Performance
 
@@ -106,15 +107,16 @@ Texts are sent to the clients in [Java's "modified UTF-8"](https://docs.oracle.c
 | `U+0800` to `U+D7FF` | 3 | | Omitted: Other 3-byte characters. Not used currently. |
 | `U+D800` to `U+DFFF` | 3 | |  Omitted: Surrogates (not valid on their own). |
 | `U+E000` to `U+F8FF` (6400) | 3 | 1206 to 7605 | The private use area. |
-| Above `U+FFFF` | 6 (modified UTF-8) | | Omitted: Surrogates (not valid on their own). |
+| `U+F900` to `U+FFFF` | 3 | - | Omitted: May contain usable ranges, but unused for now. |
+| Above `U+FFFF` | 6 (modified UTF-8) | | Omitted: Supplementary characters encoded as surrogate pairs. |
 
 So in total, a spritesheet can currently have at most `7606` sprites. Sprites that are used often should have low indices.
 
-## Backspace Character `~`
+## Backspace Character `~`c
 
 As mentioned in [Horizontal Positioning](#horizontal-positioning), Minecraft adds 1 pixel of spacing to the end of each glyph. To be able to place sprites right next to each other in a text, one has to move the cursor back by this one pixel before the next sprite.
 
-Since this quite a common operation when trying to render larger sequences of sprites as one text, each spritesheet font automatically assigns the 1-byte encoded `~` character an advance of `-1px`.
+Since this is quite a common operation when trying to render a large sequence of sprites as one row of text, each spritesheet font automatically assigns the 1-byte encoded `~` character an advance of `-1px`, which results in a more compact text encoding compared to having to switch the font every other character.
 
 ## Space Font
 
