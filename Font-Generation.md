@@ -93,7 +93,7 @@ Texts are sent to the clients in [Java's "modified UTF-8"](https://docs.oracle.c
 | `U+0000` | 2 (modified UTF-8) | | Omitted: Control character. |
 | `U+0001` to `U+001F` | 1 | | Omitted: Control characters. |
 | `U+0020` | 1 | | Omitted: Space (may affect line wrapping). |
-| `U+0021` (`!`) to `U+007D` (`}`) (93) | 1 | 0 to 92 | Printable ASCII. |
+| `U+0021` to `U+007D` (93) | 1 | 0 to 92 | Printable ASCII from `!` to `}`. |
 | `U+007E` (`~`) | 1 | | Omitted: Reserved for the backspace character (see below). |
 | `U+007F` | 1 | | Omitted: Control character. |
 | `U+0080` to `U+009F` | 2 | | Omitted: Control characters. |
