@@ -20,7 +20,7 @@ See the [Minecraft Wiki](https://minecraft.wiki/w/Font#Providers). For us releva
   - `chars`: The characters associated with each glyph / sprite, grouped into strings of characters corresponding to the rows of images in the texture file.
   - The font texture is divided evenly according to the number of strings in the list, and the length of the longest string in that list.
   - Glpyhs can be up to 256x256 pixel large.
-  - White glyphs can be colored in-game via text colors.
+  - The glyph pixel colors are multiplied with the text color: White glyphs take on the text color, but other pixels are tinted accordingly as well.
   - Pixels can be transparent.
   - `height`: The sprite's height.
   - `ascent`: Minecraft's default font is `8px` high and has an ascent of `7px`, i.e. a descender of `1px` below the baseline.  
