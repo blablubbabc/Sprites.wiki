@@ -38,7 +38,7 @@ Although each glyph has an equally sized cell in the font texture, Minecraft det
 For fonts this is usually intended (unless the font is supposed to be monospaced). But for our sprites and sprite animations this causes three problems:
 1. In order to place sprites right next to each other, we have to move the cursor back by this `1px` gap. For this purpose, each generated spritesheet font includes a backspace `~` character with an advance of `-1px` that can be inserted between sprites to negate this horizontal gap between them.
 2. Text displays center their text. If you play a sprite animation and the sprites have transparent pixels, Minecraft may determine different widths for the different animation frames and the animation will appear to horizontally wiggle around.  
-   To fix this, either always add some slightly non-transparent pixel in the right column of all your sprites, or let the Sprites plugin automatically do this for you during the resource pack generation: Controlled by the `monospaced` property inside the spritesheet configuration (default: `true`).
+   To fix this, either always add some slightly non-transparent pixel in the right column of all your sprites, or let the Sprites plugin automatically do this for you during the resource pack generation: Controlled by the `monospaced` property inside the spritesheet configuration (see [Spritesheets: Data Format](https://github.com/blablubbabc/Sprites/wiki/Spritesheets#data-format)).
 3. The text centering seems to be off for text displays, i.e. the rendered glyph is not actually perfectly centered at the text display location. See [Horizontal Positioning](https://github.com/blablubbabc/Sprites/wiki/Sprite-Display#horizontal-positioning)
 
 ## Glyph Rendering Performance
