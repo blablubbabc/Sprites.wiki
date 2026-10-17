@@ -9,11 +9,23 @@ Each spritesheet consists of a `.png` texture file and a `.yml` config file with
   Based on `rows` and `columns`, Minecraft divides the texture evenly into cells. See [About Minecraft Fonts](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#about-minecraft-fonts).
 - `count`: The number of sprites. This can be less than `rows * columns` if not all cells of the texture file are used.
 - `height`: The height of each sprite. If this does not match the cell height in the texture file, the sprite will be scaled accordingly in-game. See [About Minecraft Fonts](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#about-minecraft-fonts).
-- `width`: The width of each sprite. The sprites do not necessarily have to be square.
+- `width`: The width of each sprite cell. The sprites do not necessarily have to be square.
 - `monospaced`: If `true` (default), during resource pack generation, the Sprites plugin automatically adds a nearly transparent pixel to the last column of each cell in the texture file in order to ensure that all sprites render with the same width. See [Glyph Width](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#glyph-width).
-- `advances`
+- `advances`: A list with the advance of each sprite (`count` values), in font pixels.  
+  The advance is the actual width of the sprite in a text. This must be equal to the width that Minecraft derives from the sprite's pixels in the texture file (see [Glyph Width](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#glyph-width)), scaled like the sprite by `height / cell height`. It does not include the `1px` gap that Minecraft inserts behind each glyph.  
+  Only relevant for spritesheets with `monospaced: false`: For monospaced spritesheets, the advance is always equal to `width`.  
+  The Sprites plugin uses the advances to measure texts of sprites, e.g. for the [culling](https://github.com/blablubbabc/Sprites/wiki/Sprite-Display#culling) of sprite displays.  
+  Optional: If omitted, the plugin determines the advances from the texture file whenever it loads the spritesheet. Specifying the advances avoids this overhead.
 
+## Example
 
+```yaml
+rows: 1
+columns: 12
+count: 12
+height: 128
+
+```
 
 ## Default Spritesheets
 
