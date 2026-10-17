@@ -19,7 +19,7 @@ See the [Minecraft Wiki](https://minecraft.wiki/w/Font#Providers). For us releva
   - `file`: The `.png` font texture file, i.e. the spritesheet image file.
   - `chars`: The characters associated with each glyph / sprite, grouped into strings of characters corresponding to the rows of images in the texture file.
   - The font texture is divided evenly according to the number of strings in the list, and the length of the longest string in that list.
-  - Glpyhs can be up to 256x256 pixel large.
+  - Glyphs can be up to 256x256 pixel large.
   - The glyph pixel colors are multiplied with the text color: White glyphs take on the text color, but other pixels are tinted accordingly as well.
   - Pixels can be transparent.
   - `height`: The sprite's height. If this does not equal the cell height in the texture file, the rendered glyph is scaled in both directions by `height / cell_height`. The glyph's advance is `round(actual_width * height / cell_height) + 1` (see [Horizontal Positioning](https://github.com/blablubbabc/Sprites/wiki/Sprite-Display#horizontal-positioning)).
@@ -35,7 +35,7 @@ Text in Minecraft is not necessarily monospaced. I.e. the character `I` takes le
 
 Although each glyph has an equally sized cell in the font texture, Minecraft determines the actual width of a glyph based on the last right-most column of pixels that contains any alpha value above `0` and then adds `1px` of additional spacing, even if there is no next character in the text.
 
-For fonts this is usually intended (unless the font is supposed to be monospaced). But for our sprites and sprite animations this causes tree problems:
+For fonts this is usually intended (unless the font is supposed to be monospaced). But for our sprites and sprite animations this causes three problems:
 1. In order to place sprites right next to each other, we have to move the cursor back by this `1px` gap. For this purpose, each generated spritesheet font includes a backspace `~` character with an advance of `-1px` that can be inserted between sprites to negate this horizontal gap between them.
 2. Text displays center their text. If you play a sprite animation and the sprites have transparent pixels, Minecraft may determine different widths for the different animation frames and the animation will appear to horizontally wiggle around.  
    To fix this, either always add some slightly non-transparent pixel in the right column of all your sprites, or let the Sprites plugin automatically do this for you during the resource pack generation: Controlled by the `monospaced` property inside the spritesheet configuration (default: `true`).
