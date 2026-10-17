@@ -6,7 +6,7 @@ Using one scaled text display per pixel allows for arbitrary dynamic images to b
 
 Instead, at least for predefined images, we can represent the frames of a sprite animation as glyphs of a custom font (requires a custom resource pack) and then play sprite animations of up to 256x256 pixels per frame quite efficiently using a single text display entity and changing its text over time.
 
-Note: The generated sprites can also be shown in other places in which text can be rendered, such as in chat or on signs. But large sprites will overlay text content in the rows above.
+Note: The sprites can also be shown in other places in which text can be rendered, such as in chat or on signs. But large sprites will overlay text content in the rows above.
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/76a34197-b79d-4c6b-b072-0568981d579b" />
 
