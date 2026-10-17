@@ -46,7 +46,7 @@ While active, this can conflict with the text shaders (`rendertype_text_see_thro
 
 `/sprites debug culling` toggles a debug view of the culling box of the sprite display that you look at.
 
-To optimize the client-side rendering performance, the Sprites plugin tries to automatically calculate a culling box for spawned sprite text displays: Clients skip rendering display entities when their culling box is outside their view. Consequently, the culling box must cover the whole text, taking into account the font (glyph sizes, ascents, etc.) and the text display's `billboard` mode.
+To optimize the client-side rendering performance, the Sprites plugin tries to automatically calculate a culling box for spawned sprite text displays: See [Culling](https://github.com/blablubbabc/Sprites/wiki/Culling)
 
 This debug mode checks for a targeted sprite text display based on the estimated text box and then visualizes it and its culling box:
 - Yellow lines: The text block, calculated based on the sprite font and the orientation towards the player.
@@ -54,9 +54,5 @@ This debug mode checks for a targeted sprite text display based on the estimated
 - Red lines: The culling box does not contain the text, so the sprite might disappear too early.
 
 The action bar shows the sizes of the culling box and the text.
-
-The culling box is an axis-aligned box, defined by a `width` and `height`: It spans horizontally `width/2` from the entity position, and vertically from the entity's `y` to `y + height`. If set to `0`, no culling optimization applies.
-
-The culling box cannot always be defined. Example: If the text can rotate around the horizontal axis (`billboard` mode `horizontal` or `center`), since the culling box is defined to always start at the height of the entity, no culling box can be defined that always contains the rendered text.
 
 This debug view is only available for sprite text displays, not for arbitrary text displays, because it relies on knowledge and assumptions about the text font that is generally not available on the server side for arbitrary text displays.
