@@ -2,7 +2,7 @@ During startup, the plugin loads spritesheets from the `spritesheets` plugin fol
 
 Each spritesheet consists of a `.png` texture file and a `.yml` config file with the same name next to it.
 
-Each spritesheet is identified by a namespaced key, which is also the key used for its generated Minecraft font. The key is derived from the spritesheet's path inside the `spritesheets` folder, e.g. `spritesheets/example/explosion.yml` becomes `sprites:example/explosion`.
+Each spritesheet is identified by a namespaced key, which is also the key used for its generated Minecraft font. The key is derived from the spritesheet's path inside the `spritesheets` folder, e.g. `spritesheets/example/explosion-1-d_128.yml` becomes `sprites:example/explosion-1-d_128`.
 
 ## Data Format
 
