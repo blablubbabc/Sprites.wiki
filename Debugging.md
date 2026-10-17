@@ -46,7 +46,7 @@ While active, this can conflict with the text shaders (`rendertype_text_see_thro
 
 `/sprites debug culling` toggles a debug view of the culling box of the sprite display that you look at.
 
-To optimize the client-side rendering performance, the Sprites plugin tries to automatically calculate a culling box for spawned sprite text displays: See [Culling](https://github.com/blablubbabc/Sprites/wiki/Culling)
+To optimize the client-side rendering performance, the Sprites plugin tries to automatically calculate a culling box for spawned sprite text displays: See [Sprite Display Culling](https://github.com/blablubbabc/Sprites/wiki/Sprite-Display#culling)
 
 This debug mode checks for a targeted sprite text display based on the estimated text box and then visualizes it and its culling box:
 - Yellow lines: The text block, calculated based on the sprite font and the orientation towards the player.
