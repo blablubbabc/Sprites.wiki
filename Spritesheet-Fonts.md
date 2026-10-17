@@ -29,6 +29,22 @@ See the [Minecraft Wiki](https://minecraft.wiki/w/Font#Providers). For us releva
 - `space` provider for additional positioning control, e.g. to shift a glyph forward or backward by a few pixels to make it align with other glyphs.
 - A character uses only the first glyph provider that has a definition for it. I.e. if the same character is defined in both the `bitmap` and the `space` provider, the latter will have no effect. Consequently, if we want to use `space` for certain things inside the same font in which the sprite bitmaps are defined, we have to reserve a dedicated character range for it.
 
+## Glyph Width
+
+Text in Minecraft is not necessarily monospaced. I.e. the character `I` takes less horizontal space than the character `H`.
+
+Although each glyph has an equally sized cell in the font texture, Minecraft determines the actual width of a glyph based on the last right-most column of pixels that contains any alpha value above `0` and then adds `1px` of additional spacing, even if there is no next character in the text.
+
+For fonts this is usually intended (unless the font is supposed to be monospaced). But for our sprites and sprite animations this causes tree problems:
+1. In order to place sprites right next to each other, we have to move the cursor back by this `1px` gap. For this purpose, each generated spritesheet font includes a backspace `~` character with an advance of `-1px` that can be inserted between sprites to negate this horizontal gap between them.
+2. Text displays center their text. If you play a sprite animation and the sprites have transparent pixels, Minecraft may determine different widths for the different animation frames and the animation will appear to horizontally wiggle around.  
+   To fix this, either always add some slightly non-transparent pixel in the right column of all your sprites, or let the Sprites plugin automatically do this for you during the resource pack generation: Controlled by the `monospaced` property inside the spritesheet configuration (default: `true`).
+3. The text centering seems to be off for text displays, i.e. the rendered glyph is not actually perfectly centered at the text display location.  
+   TODO Maybe a bug: Report to Mojang. Automatically compensate for this in the Sprites plugin (but: doubles the required network bandwidth)?  
+   Example: The text rendered by text display at the origin with a single glyph of `8px` + the `1px` additional spacing is translated by `1 - (8+1)/2`, which results in a visual rendering of the 8 glyph pixels in the pixel range `-3.5 .. +4.5`, i.e. shifted `0.5px` to the right.  
+   Adding our [Backspace Character](#backspace-character-) after the sprite to negate the `1px` advance even results in a `1px` shift: Translation of `1 - 8/2` results in a visual range `-3 .. +5`.  
+   One workaround is to add an additional `1px` of spacing in addition to Minecraft's default spacing: `1 - (8+2)/2` results in the expected visual range of `-4 .. 4`.
+
 ## Glyph Rendering Performance
 
 The Minecraft client has to render each glyph as one quad. The more text is being rendered, the more quads the GPU has to render.
