@@ -22,7 +22,7 @@ See the [Minecraft Wiki](https://minecraft.wiki/w/Font#Providers). For us releva
   - Glpyhs can be up to 256x256 pixel large.
   - The glyph pixel colors are multiplied with the text color: White glyphs take on the text color, but other pixels are tinted accordingly as well.
   - Pixels can be transparent.
-  - `height`: The sprite's height.
+  - `height`: The sprite's height. If this does not equal the cell height in the texture file, the rendered glyph is scaled in both directions by `height / cell_height`. The glyph's advance is `round(actual_width * height / cell_height) + 1` (see [Horizontal Positioning](https://github.com/blablubbabc/Sprites/wiki/Font-Generation#horizontal-positioning)).
   - `ascent`: Minecraft's default font is `8px` high and has an ascent of `7px`, i.e. a descender of `1px` below the baseline.  
     Additionally, text displays have a `1px` gap between their y position and the bottom of the `1px` descender.  
     In order to simplify the spawning of sprites in the world, we apply an ascent of `height - 2` to make the sprites bottom always equal to the text display's y location.
