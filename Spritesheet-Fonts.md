@@ -22,7 +22,7 @@ See the [Minecraft Wiki](https://minecraft.wiki/w/Font#Providers). For us releva
   - Glyphs can be up to 256x256 pixel large.
   - The glyph pixel colors are multiplied with the text color: White glyphs take on the text color, but other pixels are tinted accordingly as well.
   - Pixels can be transparent.
-  - `height`: The sprite's rendered height. If this does not equal the cell height in the texture file, the rendered glyph is scaled in both directions by `height / cell_height`. The glyph's advance is `round(actual_width * height / cell_height) + 1` (see [Glyph Width](#glyph-width) and [Spritesheets](https://github.com/blablubbabc/Sprites/wiki/Spritesheets#data-format)).
+  - `height`: The sprite's rendered height. If this does not equal the cell height in the texture file, the rendered glyph is scaled in both directions: See [Glyph Scaling](#glyph-scaling).
   - `ascent`: Minecraft's default font is `8px` high and has an ascent of `7px`, i.e. a descender of `1px` below the baseline.  
     Additionally, text displays have a `1px` gap between their y position and the bottom of the `1px` descender.  
     In order to simplify the spawning of sprites in the world, we apply an ascent of `height - 2` to make the sprites bottom always equal to the text display's y location.
@@ -33,13 +33,21 @@ See the [Minecraft Wiki](https://minecraft.wiki/w/Font#Providers). For us releva
 
 Text in Minecraft is not necessarily monospaced. I.e. the character `I` takes less horizontal space than the character `H`.
 
-Although each glyph has an equally sized cell in the font texture, Minecraft determines the actual width of a glyph based on the last right-most column of pixels that contains an alpha value above `0` and then adds `1px` of additional spacing, even if there is no next character in the text.
+Although each glyph has an equally sized cell in the font texture, Minecraft determines the actual width of a glyph (its "advance") based on the last right-most column of pixels that contains an alpha value above `0` and then adds `1px` of additional spacing, even if there is no next character in the text.
 
 For fonts this is usually intended (unless the font is supposed to be monospaced). But for our sprites and sprite animations this causes three problems:
 1. In order to place sprites right next to each other, we have to move the cursor back by this `1px` gap. For this purpose, each generated spritesheet font includes a backspace `~` character with an advance of `-1px` that can be inserted between sprites to negate this horizontal gap between them.
 2. Text displays center their text. If you play a sprite animation and the sprites have transparent pixels, Minecraft may determine different widths for the different animation frames and the animation will appear to horizontally wiggle around.  
    To fix this, either always add some slightly non-transparent pixel in the right column of all your sprites, or let the Sprites plugin automatically do this for you during the resource pack generation: Controlled by the `monospaced` property inside the spritesheet configuration (see [Spritesheets: Data Format](https://github.com/blablubbabc/Sprites/wiki/Spritesheets#data-format)).
 3. The text centering seems to be off for text displays, i.e. the rendered glyph is not actually perfectly centered at the text display location. See [Horizontal Positioning](https://github.com/blablubbabc/Sprites/wiki/Sprite-Display#horizontal-positioning)
+
+## Glyph Scaling
+
+The `height` of a `bitmap` provider is the rendered height of its glyphs, in in-game font pixels. If it does not match the cell height of the font texture, Minecraft scales the glyphs by `height / cell_height` on both axes.
+
+This also scales the width, i.e. the advance, that Minecraft derives from the pixels of each glyph: `advance = round(actual_width * height / cell_height) + 1`.
+
+Example use case: The lines of multi-line text displays are `10` pixels apart (see [Sprite-Display: Vertical Positioning](https://github.com/blablubbabc/Sprites/wiki/Sprite-Display#vertical-positioning)). One way to make `8px` high sprite images line up seamlessly is to render them with a height of `10` font pixels. Scaling the text display entity instead would scale the line spacing as well.
 
 ## Glyph Rendering Performance
 
