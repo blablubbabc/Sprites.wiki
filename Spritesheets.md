@@ -11,7 +11,8 @@ Each spritesheet is identified by a namespaced key, which is also the key used f
   Based on `rows` and `columns`, Minecraft divides the texture evenly into cells. See [About Minecraft Fonts](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#about-minecraft-fonts).
 - `count`: The number of sprites. This can be less than `rows * columns` if not all cells of the texture file are used.
 - `height`: The rendered height of each sprite. If this does not match the cell height in the texture file, the sprite will be scaled by `height / cell_height` in-game. See [Glyph Scaling](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#glyph-scaling).
-- `width`: The rendered width of each sprite, i.e. the texture cell width scaled by the same factor as `height`. The sprites do not necessarily have to be square.
+- `width`: The rendered width of each sprite, i.e. the texture cell width scaled by the same factor as `height`. The sprites do not necessarily have to be square.  
+  Optional: If omitted, this is the same as `height`.
 - `monospaced`: If `true` (default), during resource pack generation, the Sprites plugin automatically adds a nearly transparent pixel to the last column of each cell in the texture file in order to ensure that all sprites render with the same width. See [Glyph Width](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#glyph-width).
 - `advances`: A list with the advance of each sprite (`count` values), in font pixels.  
   Only relevant for spritesheets with `monospaced: false`: For monospaced spritesheets, the advance is always equal to `width`.  
@@ -27,7 +28,6 @@ rows: 1
 columns: 12
 count: 12
 height: 128
-
 ```
 
 ## Default Spritesheets
