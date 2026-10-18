@@ -1,4 +1,6 @@
-The Sprites plugin uses Minecraft [text display](https://minecraft.wiki/w/Display#Text_Displays) entities to render sprites in-game. This page describes how those text displays are set up and how they render their text.
+This page describes how sprites are rendered in-game.
+
+After having generated [Spritesheet Fonts](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts), the Sprites plugin uses Minecraft [text display](https://minecraft.wiki/w/Display#Text_Displays) entities to render the sprites in-game.
 
 Note: The sprites can also be shown in other places in which text can be rendered, such as in chat or on signs. But large sprites will overlay text content in the rows above.
 
@@ -8,7 +10,7 @@ Note: The sprites can also be shown in other places in which text can be rendere
 
 ### Font Pixels vs World Coordinates
 
-Sometimes, for precise positioning of sprites, it can be useful to convert between font pixels and world coordinates. The conversion factor depends on where the glyph is rendered:
+Sometimes, for precise positioning of sprites, it can be useful to convert between font pixels and world coordinates. The conversion factor depends on where the sprite is rendered:
 - Text display: `1/40 * scale`
 - Sign: `1/64 * 2/3 = 1/96`
 - Hanging sign: `1/64 * 0.9`
@@ -35,25 +37,41 @@ Sign example: `8px` vs `10px` glyphs
 
 ### Horizontal Positioning
 
-Text in Minecraft is not necessarily monospaced. I.e. the character `I` takes less horizontal space than the character `H`.
+Minecraft determines the glyph width from the last right-most column of pixels that contains an alpha value above `0` and then adds `1px` of additional spacing, even if there is no next character in the text. See [Glyph Width](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#glyph-width).
 
-Although each glyph has an equally sized cell in the font texture, Minecraft determines the actual width of a glyph based on the last right-most column of pixels that contains any alpha value above `0` and then adds `1px` of additional spacing, even if there is no next character in the text.
+You can use the [Backspace Character](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#backspace-character-) and the [Space Font](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#space-font) to control the horizontal placement of a sprite within a line of text.
 
-For fonts this is usually intended (unless the font is supposed to be monospaced). But for our sprites and sprite animations this causes tree problems:
-1. In order to place sprites right next to each other, we have to move the cursor back by this `1px` gap. For this purpose, each generated spritesheet font includes a backspace `~` character with an advance of `-1px` that can be inserted between sprites to negate this horizontal gap between them.
-2. Text displays center their text. If you play a sprite animation and the sprites have transparent pixels, Minecraft may determine different widths for the different animation frames and the animation will appear to horizontally wiggle around.  
-   To fix this, either always add some slightly non-transparent pixel in the right column of all your sprites, or let the Sprites plugin automatically do this for you during the resource pack generation: Controlled by the `monospaced` property inside the spritesheet configuration (default: `true`).
-3. The text centering seems to be off for text displays, i.e. the rendered glyph is not actually perfectly centered at the text display location.  
-   TODO Maybe a bug: Report to Mojang. Automatically compensate for this in the Sprites plugin (but: doubles the required network bandwidth)?  
-   Example: The text rendered by text display at the origin with a single glyph of `8px` + the `1px` additional spacing is translated by `1 - (8+1)/2`, which results in a visual rendering of the 8 glyph pixels in the pixel range `-3.5 .. +4.5`, i.e. shifted `0.5px` to the right.  
-   Adding our [Backspace Character](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#backspace-character-) after the sprite to negate the `1px` advance even results in a `1px` shift: Translation of `1 - 8/2` results in a visual range `-3 .. +5`.  
-   One workaround is to add an additional `1px` of spacing in addition to Minecraft's default spacing: `1 - (8+2)/2` results in the expected visual range of `-4 .. 4`.
+See [Line Width and Alignment](#line-width-and-alignment) for details on how Minecraft calculates the line width and how it places multi-line text based on the alignment.
 
-## Text Alignment
+Text displays always center their text.
+
+However, the text centering seems to be off for text displays, i.e. the rendered glyph is not actually perfectly centered at the text display location.
+- TODO Maybe a bug: Report to Mojang? Automatically compensate for this in the Sprites plugin? But: Would double the required network bandwidth.
+- Example: The text rendered by text display at the origin with a single glyph of `8px` + the `1px` additional spacing is translated by `1 - (8+1)/2`, which results in a visual rendering of the 8 glyph pixels in the pixel range `-3.5 .. +4.5`, i.e. shifted `0.5px` to the right.
+- Adding our [Backspace Character](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#backspace-character-) after the sprite to negate the `1px` advance even results in a `1px` shift: Translation of `1 - 8/2` results in a visual range `-3 .. +5`.  
+- One workaround is to add an additional `1px` of spacing in addition to Minecraft's default spacing: `1 - (8+2)/2` results in the expected visual range of `-4 .. 4`.
+
+## Line Width and Alignment
 
 Text displays always center their text block, which is as wide as the widest line, at their location. The `alignment` (`center`, `left`, or `right`) determines how the individual lines are placed inside this text block. This is only relevant for multi-line text: For a single line, the text block is always as wide as this single line.
 
 Sprite displays always left align their text: This ensures that all lines start at the same position, making it easier to keep rows of tiles aligned, even if some rows differ in width.
+
+Minecraft measures each line by the sum of the advances of its characters (rounded up): Glyphs advance by their actual width + `1px`, and `space` characters by their advance, which can be negative. Where the glyphs are actually drawn is not taken into account.
+
+Text displays then position their text as follows:
+1. The text block is as wide as its widest line, but at least `0px`, and translated by `1 - width/2`.
+2. The `alignment` of the text display places each line inside this block:
+   - `center` (default): At `(width - line_width) / 2`.
+   - `left` (our default): At `0`.
+   - `right`: At `width - line_width`.
+
+Negative spaces can result in glyphs being drawn outside the text block, and in text that is not centered:
+- Two overlapping sprites (`16px` sprite, `-16px` space, `8px` sprite): The line width is `8px`, but the drawn sprites span `16px`. The text is centered as if it was `8px` wide, so the larger sprite extends `8px` further to the right than to the left.
+- A negative space before the first sprite moves the sprite to the left of the text block.
+- A trailing negative space (`16px` sprite, `-16px` space) results in a line width of `0px`: The sprite is not centered, but starts `1px` right of the text display location (see [Horizontal Positioning](#horizontal-positioning)).
+
+API: `SpriteText` tracks both the width (the sum of the advances, which determines the placement of the text) and the horizontal extent of the drawn sprites. The horizontal extent is for example used to size the [Culling Box](#culling) of sprite displays to cover the drawn sprites.
 
 ## Culling
 
