@@ -31,7 +31,7 @@ See the [Minecraft Wiki](https://minecraft.wiki/w/Font#Providers). For us releva
 
 ## Glyph Width
 
-Text in Minecraft is not necessarily monospaced. I.e. the character `I` takes less horizontal space than the character `H`.
+Text in Minecraft is not necessarily monospaced. I.e. the narrow character `I` takes less horizontal space than the wide character `H`.
 
 Although each glyph has an equally sized cell in the font texture, Minecraft determines the actual width of a glyph (its "advance") based on the last right-most column of pixels that contains an alpha value above `0` and then adds `1px` of additional spacing, even if there is no next character in the text.
 
