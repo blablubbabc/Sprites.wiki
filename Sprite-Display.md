@@ -83,13 +83,15 @@ API: `SpriteText` tracks both the width (the sum of the advances, which determin
 
 To optimize the client-side rendering performance, the Sprites plugin tries to automatically calculate a culling box for spawned sprite text displays: Clients skip rendering display entities when their culling box is outside their view. The culling box must cover the whole text, taking into account the font (glyph sizes, ascents, etc.), the text display's `billboard` mode, text alignment, and how the text is rendered relative to the display entity's location.
 
+The culling box covers the sprites where they are actually drawn, which can differ from the width that Minecraft uses to position the text (see [Line Width and Alignment](#line-width-and-alignment)).
+
 You can use the [culling debug view](https://github.com/blablubbabc/Sprites/wiki/Debugging#culling-debug-view) to inspect the calculated culling box for sprite text displays.
 
 The culling box is an axis-aligned box, defined by a `width` and `height`: It spans horizontally `width/2` from the entity position, and vertically from the entity's `y` to `y + height`. The Minecraft client enlarges it by `0.5` blocks in all directions, but we do not rely on this detail.
 
 If the `width` or `height` is `0`, no culling optimization applies: Clients then process the display entity every frame while it is within their view range.
 
-
+We also give sprite displays with an empty text a minimal culling box, so that clients can skip processing them while they are outside their view.
 
 The culling box cannot always be defined. Examples:
 - If the text can rotate around the horizontal axis (`billboard` mode `horizontal` or `center`), since the culling box is defined to always start at the height of the entity, no culling box can be defined that always contains the rendered text.
