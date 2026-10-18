@@ -17,6 +17,10 @@ Sometimes, for precise positioning of sprites, it can be useful to convert betwe
 
 I.e. for a text display at scale `1`, `40` font pixels equal the width of one block.
 
+Note: If the font/[spritesheet](https://github.com/blablubbabc/Sprites/wiki/Spritesheets#data-format) `height` is not equal to the cell height in the texture file, Minecraft scales the texture pixels accordingly. I.e. one "font pixel" does not necessarily equal one pixel inside the texture file.
+
+Example: Texture cell height `8px`, font/spritesheet height of `10px`: One texture pixel becomes in `1.25` font pixels in-game.
+
 ### Vertical Positioning
 
 As outlined in [Spritesheet Fonts](https://github.com/blablubbabc/Sprites/wiki/), we apply an `ascent` of `height - 2` to make the sprite's bottom match the text display's bottom location (y coordinate).
