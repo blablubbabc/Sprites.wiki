@@ -49,14 +49,6 @@ This also scales the width, i.e. the advance, that Minecraft derives from the pi
 
 Example use case: The lines of multi-line text displays are `10` pixels apart (see [Sprite-Display: Vertical Positioning](https://github.com/blablubbabc/Sprites/wiki/Sprite-Display#vertical-positioning)). One way to make `8px` high sprite images line up seamlessly is to render them with a height of `10` font pixels. Scaling the text display entity instead would scale the line spacing as well.
 
-## Glyph Rendering Performance
-
-The Minecraft client has to render each glyph as one quad. The more text is being rendered, the more quads the GPU has to render.
-
-If you want to render a larger image by placing small sprites side by side, it can make sense to instead combine these small sprites into fewer larger sprites up-front and then render those instead.
-
-The disadvantage: You either lose flexibility of how you can combine the smaller sprites, or you add both variants (small sprites and combined larger sprites) to the resource pack, increasing its size and the client's VRAM usage.
-
 ## Spritesheet Fonts
 
 Each spritesheet has its own font, so all spritesheets can use the same characters.
