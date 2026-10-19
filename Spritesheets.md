@@ -13,7 +13,7 @@ Each spritesheet is identified by a namespaced key, which is also the key used f
 - `height`: The rendered height of each sprite. If this does not match the cell height in the texture file, the sprite will be scaled by `height / cell_height` in-game. See [Glyph Scaling](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#glyph-scaling).
 - `width`: The rendered width of each sprite, i.e. the texture cell width scaled by the same factor as `height`. The sprites do not necessarily have to be square.  
   Optional: If omitted, this is the same as `height`.
-- `monospaced`: If `true` (default), during resource pack generation, the Sprites plugin automatically adds a nearly transparent pixel to the last column of each cell in the texture file in order to ensure that all sprites render with the same width. See [Glyph Width](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#glyph-width).
+- `monospaced`: If `true` (default), the Sprites plugin automatically adds a nearly transparent pixel to the last column of each cell in the texture file in order to ensure that all sprites render with the same width. See [Monospaced Spritesheets](#monospaced-spritesheets)
 - `advances`: A list with the advance of each sprite (`count` values), in font pixels.  
   Only relevant for spritesheets with `monospaced: false`: For monospaced spritesheets, the advance is always equal to `width`.  
   The advance is the rendered width of the sprite in a text: It determines how much the subsequent content is shifted.  
@@ -37,6 +37,14 @@ height: 128
 - Various [debug spritesheets](https://github.com/blablubbabc/Sprites/wiki/Debugging#debug-spritesheets)
 
 ## Advanced Topics
+
+### Monospaced Spritesheets
+
+For spritesheets with `monospaced: true` (default), during resource pack generation, the Sprites plugin automatically adds a nearly transparent pixel to the last column of each cell in the texture file in order to ensure that all sprites render with the same width. See [Glyph Width](https://github.com/blablubbabc/Sprites/wiki/Spritesheet-Fonts#glyph-width).
+
+#### Configuration
+
+- `resource-pack.texture-processing-threads` (default: `-1`): The maximum number of additional threads that help with processing the spritesheet textures during resource pack generation. `0`: None. `-1`: Half of the available processors.
 
 ### Smaller vs Larger Sprites
 
