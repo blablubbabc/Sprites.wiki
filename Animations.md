@@ -11,6 +11,7 @@ An animation clip plays a sequence of frames, each showing one sprite for a cert
 - `spritesheet`: Optional: The default spritesheet of the frames, in the format `<namespace>:<spritesheet>`, e.g. `sprites:example/explosion-1-d_128`.
 - `duration`: Optional: The total duration of the animation, in seconds (default: `1.0`). Divided evenly among the frames. If specified, the frames cannot specify their own durations.
 - `looping`: Optional: Whether the animation restarts after its last frame (default: `false`).
+- Default sprite display render settings that apply to all frames (see the available frame render settings below).
 - `frames`: Optional: The list of frames, see below. If omitted, the animation plays all sprites of `spritesheet` in order.
 
 ### Frames
@@ -26,13 +27,19 @@ Optional render settings of the sprite display:
 - `background_color`: The background color of the text display, as ARGB integer. Default: Uses Minecraft's default text display background.
 - `transformation`: The transformation of the text display, with all of `translation` (`[x, y, z]`), `left_rotation` (quaternion `[x, y, z, w]`), `scale` (`[x, y, z]`) and `right_rotation` (quaternion `[x, y, z, w]`).
 
-When an animation starts, the sprite display resets all render settings to their defaults. Settings that a frame does not specify keep the value of the previous frame, so it is enough to specify a setting on the frame where it changes.
+When an animation starts, all sprite display render settings are reset to their built-in default values. Settings that a frame does not specify use the default value defined at the top level of the animation file. Settings that are neither defined for the frame nor at the top level of the animation keep the value of the previous frame, so it is enough to specify a setting on the frame where it changes.
 
 ### Example
 
 ```yaml
 spritesheet: "sprites:example/explosion-1-d_128"
 looping: true
+billboard: fixed
+transformation:
+  translation: [0.0, 0.5, 0.0]
+  left_rotation: [0.0, 0.0, 0.0, 1.0]
+  scale: [2.0, 2.0, 2.0]
+  right_rotation: [0.0, 0.0, 0.0, 1.0]
 frames:
 - 0
 - sprite: 1
@@ -40,12 +47,6 @@ frames:
 - sprite: 2
   color: 0xFFFF8080
 - sprite: "sprites:example/explosion-1-d_64:3"
-  billboard: fixed
-  transformation:
-    translation: [0.0, 0.5, 0.0]
-    left_rotation: [0.0, 0.0, 0.0, 1.0]
-    scale: [2.0, 2.0, 2.0]
-    right_rotation: [0.0, 0.0, 0.0, 1.0]
 ```
 
 ## Default Animations
