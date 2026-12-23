@@ -60,6 +60,8 @@ If `required` is enabled, players cannot play without the resource pack:
 
 Players with the permission `sprites.resourcepack.bypass` (default: `op`) are allowed to decline the resource pack.
 
+Note: This "required" check is mostly about catching failed downloads of normal clients and have them try the download again during the next login. Resource packs cannot really be enforced, since modded clients can simply report that the resource pack was loaded, while not actually applying it.
+
 ## Files
 
 - `plugins/Sprites/resourcepack/Sprites.zip`: The generated resource pack. It is rewritten whenever the content changes.
